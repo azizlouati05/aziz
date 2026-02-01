@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💖</title>
+  <link rel="stylesheet" href="1.css" />
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="1.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="container">
+    <h1>💘 Would you be my Valentine? 💘</h1>
+
+    <!-- Your photo -->
+    <img src="vlnt.jpg" alt="Us together" class="photo" />
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked()">Yes 💕</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    </div>
+
+    <!-- Music play button -->
+    <button id="playMusic" class="music-btn">🎵</button>
+  </div>
+
+  <script src="1.js"></script>
+  <script>
+    // Manual music control
+    const music = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playMusic');
+    let isPlaying = false;
+    
+    playBtn.addEventListener('click', function() {
+      if (!isPlaying) {
+        music.play();
+        playBtn.textContent = '⏸️';
+        isPlaying = true;
+      } else {
+        music.pause();
+        playBtn.textContent = '🎵';
+        isPlaying = false;
+      }
+    });
+  </script>
+</body>
+</html>

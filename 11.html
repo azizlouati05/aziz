@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>She Said YES! 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ===== BODY ===== */
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #ff9ad5, #ff4f9a);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ===== HEARTS BACKGROUND ===== */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      animation: fall linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes fall {
+      0% {
+        top: -10%;
+        transform: translateX(0) rotate(0deg);
+      }
+      100% {
+        top: 110%;
+        transform: translateX(100px) rotate(360deg);
+      }
+    }
+
+    /* ===== MEDIA CONTAINER ===== */
+    .media {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    /* ===== SHARED MEDIA STYLE ===== */
+    .media img,
+    .media video {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      border: 4px solid rgba(255, 255, 255, 0.6);
+      animation: float 6s ease-in-out infinite;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .media img:hover,
+    .media video:hover {
+      transform: scale(1.15) translateY(-10px) !important;
+      z-index: 100;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    }
+
+    /* ===== POPUP STATE ===== */
+    .media img.popup,
+    .media video.popup {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      width: 80vw !important;
+      height: 80vh !important;
+      max-width: 900px !important;
+      max-height: 700px !important;
+      z-index: 1001 !important;
+      animation: popIn 0.3s ease !important;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.7) !important;
+      border: 6px solid white !important;
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ===== OVERLAY ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      display: none;
+      cursor: pointer;
+    }
+
+    .overlay.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ===== CLOSE BUTTON ===== */
+    .close-btn {
+      position: fixed;
+      top: 20px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1002;
+      font-size: 30px;
+      color: #ff4f9a;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .close-btn.active {
+      display: flex;
+    }
+
+    /* ===== MUSIC BUTTON ===== */
+    .music-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1002;
+      font-size: 28px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, background 0.3s ease;
+      border: none;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.1);
+      background: #ffb3d9;
+    }
+
+    /* ===== POSITIONS ===== */
+    .m1 { top: 8%; left: 8%; animation-delay: 0s; }
+    .m2 { top: 12%; right: 10%; animation-delay: 1s; }
+    .m3 { bottom: 15%; left: 12%; animation-delay: 2s; }
+    .m4 { bottom: 8%; right: 12%; animation-delay: 3s; }
+
+    .m5 { top: 38%; left: 4%; animation-delay: 1.5s; }
+    .m6 { top: 33%; right: 4%; animation-delay: 2.5s; }
+    .m7 { bottom: 38%; left: 28%; animation-delay: 3.5s; }
+    .m8 { bottom: 42%; right: 28%; animation-delay: 4.5s; }
+
+    /* ===== FLOATING ANIMATION ===== */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+      }
+      50% {
+        transform: translateY(-25px) rotate(2deg);
+      }
+    }
+
+    /* ===== MAIN TEXT ===== */
+    .text {
+      position: absolute;
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+
+      color: white;
+      font-size: 3.5rem;
+      font-weight: 700;
+      text-align: center;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+      animation: pop 1.2s ease forwards, glow 2s infinite alternate;
+    }
+
+    /* ===== BOTTOM TEXT ===== */
+    .bottom-text {
+      position: absolute;
+      bottom: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+
+      color: white;
+      font-size: 2.5rem;
+      font-weight: 600;
+      text-align: center;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+      
+      opacity: 0;
+      animation: fadeInUp 1.5s ease forwards;
+      animation-delay: 1.5s;
+    }
+
+    /* ===== TEXT ANIMATIONS ===== */
+    @keyframes pop {
+      0% { transform: translateX(-50%) scale(0); }
+      80% { transform: translateX(-50%) scale(1.1); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 15px #fff; }
+      to { text-shadow: 0 0 30px #ffdef0; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .text {
+        font-size: 2.5rem;
+        top: 5%;
+      }
+      
+      .bottom-text {
+        font-size: 1.8rem;
+        bottom: 5%;
+      }
+
+      .media img.popup,
+      .media video.popup {
+        width: 90vw !important;
+        height: 90vw !important;
+        max-width: none !important;
+        max-height: none !important;
+      }
+
+      .close-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+        top: 15px;
+        right: 15px;
+      }
+
+      .music-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        bottom: 20px;
+        right: 20px;
+      }
+      
+      .media img,
+      .media video {
+        width: 130px;
+        height: 130px;
+      }
+      
+      .m1 { top: 5%; left: 5%; }
+      .m2 { top: 8%; right: 5%; }
+      .m3 { bottom: 12%; left: 5%; }
+      .m4 { bottom: 5%; right: 5%; }
+      .m5 { top: 30%; left: 2%; }
+      .m6 { top: 28%; right: 2%; }
+      .m7 { bottom: 30%; left: 20%; }
+      .m8 { bottom: 35%; right: 20%; }
+    }
+
+    @media (max-width: 480px) {
+      .media img,
+      .media video {
+        width: 100px;
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- ===== BACKGROUND MUSIC ===== -->
+  <audio id="bgMusic" loop>
+    <source src="2.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- ===== OVERLAY FOR POPUP ===== -->
+  <div class="overlay" id="overlay"></div>
+  
+  <!-- ===== CLOSE BUTTON ===== -->
+  <div class="close-btn" id="closeBtn">×</div>
+
+  <!-- ===== MUSIC BUTTON ===== -->
+  <button class="music-btn" id="playMusic">🎵</button>
+
+  <!-- ===== FALLING HEARTS ===== -->
+  <div class="hearts" id="hearts"></div>
+
+  <!-- ===== MAIN TITLE ===== -->
+  <h1 class="text">OMG YOU SAID YES ! ❤️</h1>
+
+  <!-- ===== FLOATING MEDIA ===== -->
+  <div class="media">
+    <!-- Images -->
+    <img src="1.jpeg" alt="Memory 1" class="m1">
+    <img src="2.jpeg" alt="Memory 2" class="m3">
+    <img src="3.jpeg" alt="Memory 3" class="m5">
+    <img src="4.jpeg" alt="Memory 4" class="m7">
+    
+    <!-- Videos -->
+    <video autoplay muted loop playsinline class="m2">
+      <source src="1.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop playsinline class="m4">
+      <source src="2.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop playsinline class="m6">
+      <source src="3.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop playsinline class="m8">
+      <source src="4.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- ===== BOTTOM TEXT ===== -->
+  <p class="bottom-text">love u ❤️</p>
+
+  <script>
+    // ===== GENERATE FALLING HEARTS ===== 
+    const heartsContainer = document.getElementById('hearts');
+    const heartSymbols = ['❤️', '💕', '💖', '💗', '💝', '💘'];
+    
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      heartsContainer.appendChild(heart);
+    }
+
+    // ===== CLICK TO POPUP ===== 
+    const overlay = document.getElementById('overlay');
+    const closeBtn = document.getElementById('closeBtn');
+    const mediaItems = document.querySelectorAll('.media img, .media video');
+    
+    mediaItems.forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.add('popup');
+        overlay.classList.add('active');
+        closeBtn.classList.add('active');
+      });
+    });
+
+    // Close popup function
+    function closePopup() {
+      mediaItems.forEach(item => item.classList.remove('popup'));
+      overlay.classList.remove('active');
+      closeBtn.classList.remove('active');
+    }
+
+    // Click overlay or close button to close
+    overlay.addEventListener('click', closePopup);
+    closeBtn.addEventListener('click', closePopup);
+
+    // ===== MUSIC CONTROL ===== 
+    const music = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playMusic');
+    let isPlaying = false;
+    
+    playBtn.addEventListener('click', function() {
+      if (!isPlaying) {
+        music.play();
+        playBtn.textContent = '⏸️';
+        isPlaying = true;
+      } else {
+        music.pause();
+        playBtn.textContent = '🎵';
+        isPlaying = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
